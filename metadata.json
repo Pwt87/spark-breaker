@@ -1,0 +1,6 @@
+{
+  "name": "Spark Breaker",
+  "description": "High-speed arcade brick-breaker game with sub-stepped physics, collectible skins, and Magnetic Pulse control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

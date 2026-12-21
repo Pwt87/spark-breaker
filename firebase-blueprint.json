@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Authenticated player career performance summary, selected skin, and purchased paid skins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Gamer display name from Google Sign-In (1-60 chars)."
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "ISO-3166 alpha-2 region code for regional pricing display (e.g. IN, US)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest single-run score achieved by the player."
+        },
+        "bestWave": {
+          "type": "integer",
+          "description": "Highest wave reached by the player."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total completed runs recorded."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Cumulative score across all recorded runs."
+        },
+        "totalWaves": {
+          "type": "integer",
+          "description": "Cumulative waves cleared across all recorded runs."
+        },
+        "selectedSkin": {
+          "type": "string",
+          "description": "Storage key of the currently equipped skin.",
+          "enum": [
+            "neon",
+            "wood",
+            "air_balloon",
+            "glass",
+            "water_balloon",
+            "hot_lava",
+            "diamond",
+            "charcoal",
+            "plant_leaf",
+            "fire",
+            "church_bell"
+          ]
+        },
+        "ownedSkins": {
+          "type": "array",
+          "description": "Bounded list of owned skin storage keys (max 16 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Profile creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last profile update timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "countryCode",
+        "bestScore",
+        "bestWave",
+        "gamesPlayed",
+        "totalScore",
+        "totalWaves",
+        "selectedSkin",
+        "ownedSkins",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRunRecord": {
+      "title": "GameRunRecord",
+      "description": "Individual game run performance entry logged when a run finishes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player who completed the run."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final score earned during the run."
+        },
+        "wave": {
+          "type": "integer",
+          "description": "Final wave reached during the run."
+        },
+        "maxBalls": {
+          "type": "integer",
+          "description": "Ball volley count at the end of the run."
+        },
+        "skinKey": {
+          "type": "string",
+          "description": "Storage key of the skin used during the run.",
+          "enum": [
+            "neon",
+            "wood",
+            "air_balloon",
+            "glass",
+            "water_balloon",
+            "hot_lava",
+            "diamond",
+            "charcoal",
+            "plant_leaf",
+            "fire",
+            "church_bell"
+          ]
+        },
+        "usedContinue": {
+          "type": "boolean",
+          "description": "Whether the player used a rewarded video ad continue during this run."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Run completion timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "score",
+        "wave",
+        "maxBalls",
+        "skinKey",
+        "usedContinue",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerProfile"
+      },
+      "description": "Owner-isolated player profile, career performance metrics, and owned skin entitlements."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": {
+        "$ref": "#/entities/GameRunRecord"
+      },
+      "description": "Owner-isolated chronological log of completed Neon Ricochet runs."
+    }
+  }
+}

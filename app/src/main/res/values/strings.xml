@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Spark Breaker</string>
+    <string name="share_score_chooser_title">Share your score</string>
+    <string name="share_score_subject">Spark Breaker High Score</string>
+    <string name="share_score_no_app">No sharing app available on this device.</string>
+    <string name="rewarded_ad_loading">Loading video ad, please try again in a moment…</string>
+    <string name="rewarded_ad_unavailable">Video ad unavailable right now. Check connection and retry.</string>
+    <string name="rewarded_ad_closed_early">Watch the full video ad to continue your run.</string>
+    <string name="skin_unlocked_toast">Unlocked and equipped %1$s skin!</string>
+    <string name="auth_subtitle">Sign in with Google to save your high scores, run history, and premium skins across devices.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="play_as_guest">Play as Guest</string>
+    <string name="guest_mode_hint">Local device stats only • Sign in anytime from Profile</string>
+</resources>
